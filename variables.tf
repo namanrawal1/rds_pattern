@@ -55,3 +55,12 @@ variable "kms_key_arn" {
   type        = string
   default     = null
 }
+variable "environment" {
+  type    = string
+  default = null
+}
+
+variable "multi_az" {
+  type    = bool
+  default = false
+}
