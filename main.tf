@@ -1,9 +1,15 @@
-
 locals {
   effective_admin_user = (
     var.admin_user_name == null ||
     trimspace(var.admin_user_name) == ""
   ) ? "admin_gekko" : trimspace(var.admin_user_name)
+
+  environment_name = var.environment == null ? "" : lower(var.environment)
+
+  effective_multi_az = contains(
+    ["prod", "production"],
+    local.environment_name
+  ) ? true : var.multi_az
 }
 
 resource "aws_db_subnet_group" "this" {
@@ -17,6 +23,7 @@ resource "aws_db_instance" "this" {
   engine         = "postgres"
   engine_version = var.engine_version
   instance_class = var.instance_class
+  multi_az = local.effective_multi_az
 
   username                    = local.effective_admin_user
   manage_master_user_password = true
