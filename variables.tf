@@ -25,7 +25,7 @@ variable "admin_user_name" {
 variable "allocated_storage" {
   description = "Initial RDS storage in GB"
   type        = number
-  default     = 20
+  default     = 50
 }
 
 variable "max_allocated_storage" {
